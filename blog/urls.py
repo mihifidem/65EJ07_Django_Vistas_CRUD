@@ -1,12 +1,18 @@
 from django.urls import path
-from .views import PostListView, PostDetailView, PostCreateView, PostUpdateView, PostDeleteView
-
+from .views import SaludarView,PostListView, PostDetailView, PostCreateView, PostUpdateView, PostDeleteView
+from . import views
 app_name = 'blog'
 
 urlpatterns = [
-    path('', PostListView.as_view(), name='lista_posts'),
+    path('posts/', PostListView.as_view(), name='lista_posts'),
+    path('posts2/', views.listarPosts, name='listar_posts2'),
     path('post/<int:pk>/', PostDetailView.as_view(), name='detalle_post'),
+    path('post2/<int:pk>/', views.detalle_post, name='detalle_post2'),
     path('post/nuevo/', PostCreateView.as_view(), name='post_create'),
     path('post/<int:pk>/editar/', PostUpdateView.as_view(), name='post_update'),
     path('post/<int:pk>/eliminar/', PostDeleteView.as_view(), name='post_delete'),
+    path('saludar/',views.saludar,name='saludar'),
+    path('saludar2/',SaludarView.as_view(),name='saludar2'),
+    path('saludar3/',views.saludarNombre,name='saludarNombre'),
+    
 ]

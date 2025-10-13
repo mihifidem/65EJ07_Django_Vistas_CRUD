@@ -5,16 +5,20 @@
 {% block content %}
   <h2>Lista de Posts</h2>
   <a href="{% url 'blog:post_create' %}" class="btn btn-primary mb-3">Añadir nuevo</a>
-
-  {% for post in posts %}
-    <div class="card mb-3">
-      <div class="card-body">
-        <h3><a href="{% url 'blog:detalle_post' post.id %}">{{ post.titulo }}</a></h3>
-        <p><strong>{{ post.autor }}</strong> - {{ post.fecha_publicacion|date:"d M Y" }}</p>
-        <p>{{ post.contenido|truncatewords:20 }}</p>
+  {% if posts %}
+    {% for post in posts %}
+      <div class="card mb-3">
+        <div class="card-body">
+          <h3><a href="{% url 'blog:detalle_post2' post.id %}">{{ post.titulo }}</a></h3>
+          <p><strong>{{ post.autor }}</strong> - {{ post.fecha_publicacion|date:"d M Y" }}</p>
+          <p>{{ post.contenido|truncatewords:20 }}</p>
+        </div>
       </div>
-    </div>
-  {% empty %}
-    <p>No hay publicaciones aún.</p>
-  {% endfor %}
+    {% empty %}
+      <p>No hay publicaciones aún.</p>
+    {% endfor %}
+  {% else %}
+          <p>No hay publicaciones aún.</p>
+{# comentario #}
+  {% endif%}
 {% endblock %}
