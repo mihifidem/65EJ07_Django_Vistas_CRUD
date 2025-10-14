@@ -1,0 +1,12 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Inicio - Mi Blog{% endblock %}
+
+{% block content %}
+<h1>Home</h1>
+{% if usuario %}
+<h2>{{usuario}} - {{titulo}}</h2>
+{%else%}
+<h2>{{titulo}}</h2>
+{%endif%}
+{% endblock%}

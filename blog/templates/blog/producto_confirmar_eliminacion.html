@@ -1,0 +1,14 @@
+ {% extends "blog/base.html" %}
+{% block  content %}
+  <h1>Confirmar eliminación</h1>
+
+    <p>¿Seguro que quieres eliminar el producto <strong>{{ producto.nombre }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Sí, eliminar</button>
+    </form>
+
+    <a href="{% url 'blog:productos_lista' %}">Cancelar</a>
+
+{% endblock%}

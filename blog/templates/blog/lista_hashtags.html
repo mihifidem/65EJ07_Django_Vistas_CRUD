@@ -1,0 +1,23 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Lista HashTags - Mi Blog{% endblock %}
+
+{% block content %}
+  <h2>Lista de HashTags</h2>
+  {% comment %} <a href="{% url 'blog:post_create' %}" class="btn btn-primary mb-3">Añadir nuevo</a> {% endcomment %}
+  {% if hashtags %}
+    {% for hashtag in hashtags %}
+      <div class="card mb-3">
+        <div class="card-body">
+          {% comment %} <h3><a href="{% url 'blog:detalle_post2' post.id %}">{{ post.titulo }}</a></h3> {% endcomment %}
+          <p><strong>{{ hashtag.tag }}</strong> </p>
+        </div>
+      </div>
+    {% empty %}
+      <p>No hay publicaciones aún.</p>
+    {% endfor %}
+  {% else %}
+          <p>No hay publicaciones aún.</p>
+{# comentario #}
+  {% endif%}
+{% endblock %}

@@ -1,7 +1,8 @@
 from django.contrib import admin
-from .models import Post
+from .models import Post, HashTag, Categoria
 
-# admin.site.register(Post)
+admin.site.register(Categoria)
+admin.site.register(HashTag)
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):

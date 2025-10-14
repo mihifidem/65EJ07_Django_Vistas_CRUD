@@ -1,0 +1,10 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ object.titulo }} Detalle user- Mi Blog{% endblock %}
+
+{% block content %}
+  <h2>{{ object.username }}</h2>
+  <p><strong>{{ object.first_name }}</strong> - {{ object.last_name }}</p>
+  
+  <a href="{% url 'blog:lista_posts' %}" class="btn btn-secondary">Volver</a>
+{% endblock %}

@@ -12,7 +12,11 @@
 <body class="p-4">
 
     <div class="container">
-        <h1><a href="{% url 'blog:lista_posts' %}">Mi Blog</a></h1>
+        <div  style="display:flex; margin:20px;">
+        <h2 style="margin:20px; "><a href="{% url 'blog:lista_posts' %}">Mi Blog</a></h2>
+        <h2 style="margin:20px; "><a href="{% url 'blog:lista_categorias' %}">Categorias</a></h2>
+        <h2 style="margin:20px; "><a href="{% url 'blog:lista_hashtags' %}">HashTags</a></h2>
+        </div>
         <hr>
         {% block content %}{% endblock %}
     </div>
